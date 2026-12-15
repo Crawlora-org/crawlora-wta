@@ -1,0 +1,2339 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "wta.CalendarPage": {
+      "properties": {
+        "content": {
+          "items": {
+            "$ref": "#/definitions/wta.Tournament"
+          },
+          "type": "array"
+        },
+        "pageInfo": {
+          "$ref": "#/definitions/wta.CalendarPageInfo"
+        }
+      },
+      "type": "object"
+    },
+    "wta.CalendarPageInfo": {
+      "properties": {
+        "numEntries": {
+          "type": "integer"
+        },
+        "numPages": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "pageSize": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "wta.CountriesResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "$ref": "#/definitions/wta.Country"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.Country": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.MatchStateChoice": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.MatchStatesResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "$ref": "#/definitions/wta.MatchStateChoice"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.Player": {
+      "properties": {
+        "countryCode": {
+          "type": "string"
+        },
+        "firstName": {
+          "type": "string"
+        },
+        "fullName": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "lastName": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.PlayerListResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.PlayerObjectResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.Ranking": {
+      "properties": {
+        "movement": {
+          "example": 0,
+          "type": "number"
+        },
+        "player": {
+          "$ref": "#/definitions/wta.Player"
+        },
+        "player1": {
+          "$ref": "#/definitions/wta.Player"
+        },
+        "player2": {
+          "$ref": "#/definitions/wta.Player"
+        },
+        "points": {
+          "example": 8099,
+          "type": "number"
+        },
+        "rankedAt": {
+          "example": "2026-11-02T00:00:00Z",
+          "type": "string"
+        },
+        "ranking": {
+          "example": 1,
+          "type": "number"
+        },
+        "tournamentsPlayed": {
+          "example": 20,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "wta.RankingsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "$ref": "#/definitions/wta.Ranking"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.SeasonStatsOptions": {
+      "properties": {
+        "current_year": {
+          "type": "integer"
+        },
+        "directions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "years": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "wta.SeasonStatsOptionsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/wta.SeasonStatsOptions"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.SeasonStatsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.Tournament": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "doublesDrawSize": {
+          "type": "integer"
+        },
+        "endDate": {
+          "type": "string"
+        },
+        "inOutdoor": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string"
+        },
+        "prizeMoney": {
+          "type": "number"
+        },
+        "prizeMoneyCurrency": {
+          "type": "string"
+        },
+        "singlesDrawSize": {
+          "type": "integer"
+        },
+        "startDate": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "surface": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tournamentGroup": {
+          "$ref": "#/definitions/wta.TournamentGroup"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "wta.TournamentGroup": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.TournamentResourceResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.TournamentSeasonsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "wta.TournamentsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/wta.CalendarPage"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/wta/coaches": {
+      "get": {
+        "description": "Returns one native page of the WTA coach directory with its pageInfo: each coach's id, names, country, birth date and place, headshot, biography, career dates and metadata, ordered by last name. Every published field is kept.",
+        "operationId": "wta-coaches",
+        "parameters": [
+          {
+            "default": 0,
+            "description": "Zero-based native page",
+            "in": "query",
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 10,
+            "description": "Native page size",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "default": "asc",
+            "description": "Last-name order",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the WTA coach directory",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/coaches/{id}": {
+      "get": {
+        "description": "Returns the native coach profile, including the players coached with their dates. Unknown IDs return 404.",
+        "operationId": "wta-coach",
+        "parameters": [
+          {
+            "description": "Native coach ID from the coach directory",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 4199079
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a WTA coach profile",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/countries": {
+      "get": {
+        "description": "Returns the source codes and labels used by player rankings. ALL omits the nationality filter. Team race rankings do not have a country selector.",
+        "operationId": "wta-countries",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.CountriesResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover WTA ranking country and region codes",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/match-states": {
+      "get": {
+        "description": "Lists the accepted native state query values and labels. Query states U,L,C differ from raw response MatchState values; response values are retained unchanged.",
+        "operationId": "wta-match-states",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.MatchStatesResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover WTA match-feed state selectors",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/search": {
+      "get": {
+        "description": "Returns one native page of the WTA player directory with its pageInfo. name is matched by the source against first, last and full names (case-insensitive, Unicode spellings matched); nationality takes a code from country discovery; sort orders by last name. Rows keep every published field, including date of birth. Use the returned id with the other player routes.",
+        "operationId": "wta-player-search",
+        "parameters": [
+          {
+            "description": "Player name text, e.g. Sabalenka; sent to the source as name",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "Sabalenka"
+          },
+          {
+            "description": "WTA country code from /wta/countries; ALL omits the filter",
+            "in": "query",
+            "name": "nationality",
+            "type": "string",
+            "x-example": "BLR"
+          },
+          {
+            "default": "asc",
+            "description": "Last-name order",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based native page",
+            "in": "query",
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 10,
+            "description": "Native page size",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the WTA player directory",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/{id}": {
+      "get": {
+        "description": "Returns the native player record: id, first/last/full name, country code, date of birth and metadata. Unknown IDs return 404.",
+        "operationId": "wta-player",
+        "parameters": [
+          {
+            "description": "Native WTA player ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 320760
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a WTA player's identity",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/{id}/detailed": {
+      "get": {
+        "description": "Returns the native detailed profile: the player record plus the complete published biography (career highlights, titles, win/loss records, rankings, prize money, physical and equipment details, residence, social links). Every source field is kept. Unknown IDs return 404.",
+        "operationId": "wta-player-detailed",
+        "parameters": [
+          {
+            "description": "Native WTA player ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 320760
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a WTA player's full profile",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/{id}/head-to-head/{opponent_id}": {
+      "get": {
+        "description": "Returns the native head-to-head: both players' full biographies, the win/loss summary and every meeting with tournament, round, score, seeds, ranks and points. sort, surface and finals_only are native filters. An unknown player returns 404; two players who never met return an empty summary and meeting list.",
+        "operationId": "wta-player-head-to-head",
+        "parameters": [
+          {
+            "description": "Native WTA player ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 320760
+          },
+          {
+            "description": "Native WTA player ID of the opponent",
+            "in": "path",
+            "name": "opponent_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 326408
+          },
+          {
+            "default": "asc",
+            "description": "Meeting order",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Surface filter",
+            "enum": [
+              "hard",
+              "clay",
+              "grass",
+              "carpet"
+            ],
+            "in": "query",
+            "name": "surface",
+            "type": "string"
+          },
+          {
+            "description": "true counts only meetings in finals",
+            "in": "query",
+            "name": "finals_only",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the WTA head-to-head of two players",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/{id}/matches": {
+      "get": {
+        "description": "Returns one native page of a player's match history, each match with tournament context, round, score, opponent and partner, seeds, ranks, entry types, points and prize money. Filters are native: type, year, tournament_group_id, surface and finals_only. The resource has no pageInfo; an exhausted page returns an empty matches list.",
+        "operationId": "wta-player-matches",
+        "parameters": [
+          {
+            "description": "Native WTA player ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 320760
+          },
+          {
+            "default": 0,
+            "description": "Zero-based native page",
+            "in": "query",
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 10,
+            "description": "Native page size",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "default": "asc",
+            "description": "Date order",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Singles or doubles",
+            "enum": [
+              "S",
+              "D"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Four-digit season filter",
+            "in": "query",
+            "name": "year",
+            "type": "integer",
+            "x-example": 2025
+          },
+          {
+            "description": "Tournament group ID from tournament-groups or the calendar",
+            "in": "query",
+            "name": "tournament_group_id",
+            "type": "integer",
+            "x-example": 808
+          },
+          {
+            "description": "Surface filter",
+            "enum": [
+              "hard",
+              "clay",
+              "grass",
+              "carpet"
+            ],
+            "in": "query",
+            "name": "surface",
+            "type": "string"
+          },
+          {
+            "description": "true returns finals only",
+            "in": "query",
+            "name": "finals_only",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a WTA player's match history",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/{id}/performance": {
+      "get": {
+        "description": "Returns the native career and year-to-date summary: singles/doubles wins, losses, titles and tournaments played, plus WTA 125 and ITF title counts, with the source's own key spelling. Takes no query parameters.",
+        "operationId": "wta-player-performance",
+        "parameters": [
+          {
+            "description": "Native WTA player ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 320760
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a WTA player's performance summary",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/{id}/ranking-history": {
+      "get": {
+        "description": "Returns the native ranking history: weeklyRankings (singles, doubles and race ranks per publication), yearlyRankings (year-end ranks) and topRankingsYearByYear (best rank per year). from/to bound the window and aggregation selects which collections are filled; an unselected collection comes back empty.",
+        "operationId": "wta-player-ranking-history",
+        "parameters": [
+          {
+            "description": "Native WTA player ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 320760
+          },
+          {
+            "description": "Inclusive YYYY-MM-DD start",
+            "in": "query",
+            "name": "from",
+            "type": "string",
+            "x-example": "2025-01-01"
+          },
+          {
+            "description": "Inclusive YYYY-MM-DD end",
+            "in": "query",
+            "name": "to",
+            "type": "string",
+            "x-example": "2025-12-31"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Unique comma-separated native aggregations; omitted fills all three",
+            "in": "query",
+            "items": {
+              "enum": [
+                "weekly",
+                "yearly",
+                "yearlyTopRank"
+              ],
+              "type": "string"
+            },
+            "name": "aggregation",
+            "type": "array"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a WTA player's ranking history",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/{id}/records": {
+      "get": {
+        "description": "Returns the native career records: byTournamentLevel, byTournament and bySurface, each with matches played, wins, losses, win percentage, titles, finals and best result. type, surface and level are native filters. The full record is large (about 150 KB).",
+        "operationId": "wta-player-records",
+        "parameters": [
+          {
+            "description": "Native WTA player ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 320760
+          },
+          {
+            "description": "Singles or doubles; omitted combines both",
+            "enum": [
+              "S",
+              "D"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Surface filter",
+            "enum": [
+              "hard",
+              "clay",
+              "grass",
+              "carpet"
+            ],
+            "in": "query",
+            "name": "surface",
+            "type": "string"
+          },
+          {
+            "description": "Native tournament level",
+            "enum": [
+              "Grand Slam",
+              "WTA 1000",
+              "WTA 500",
+              "WTA 250",
+              "WTA 125",
+              "Finals",
+              "Other"
+            ],
+            "in": "query",
+            "name": "level",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a WTA player's career records",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/{id}/tournament-groups": {
+      "get": {
+        "description": "Returns the native list of tournament groups (id, name, level, metadata) the player has played, optionally for one season. These ids feed tournament_group_id on the match history and the tournament routes.",
+        "operationId": "wta-player-tournament-groups",
+        "parameters": [
+          {
+            "description": "Native WTA player ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 320760
+          },
+          {
+            "description": "Four-digit season filter",
+            "in": "query",
+            "name": "year",
+            "type": "integer",
+            "x-example": 2025
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the WTA tournaments a player has played",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/players/{id}/year/{year}": {
+      "get": {
+        "description": "Returns the native season statistics for one player and year: serve/return counts and percentages, match count, ranks and the tour-wide AggregateData averages/maxima/minima. surface and finals_only are native filters. A season without statistics returns the player with no stats object.",
+        "operationId": "wta-player-year",
+        "parameters": [
+          {
+            "description": "Native WTA player ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 320760
+          },
+          {
+            "description": "Four-digit season",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer",
+            "x-example": 2025
+          },
+          {
+            "description": "Surface filter",
+            "enum": [
+              "hard",
+              "clay",
+              "grass"
+            ],
+            "in": "query",
+            "name": "surface",
+            "type": "string"
+          },
+          {
+            "description": "true restricts the statistics to finals",
+            "in": "query",
+            "name": "finals_only",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a WTA player's season statistics",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/rankings/{view}": {
+      "get": {
+        "description": "Returns native ranks, points, tournament counts, movement and player identity, with every other published player field (dateOfBirth, metadata) returned unchanged. Player views preserve the actual published rankedAt value. Team rows retain both players and do not fabricate a ranking date.",
+        "operationId": "wta-rankings",
+        "parameters": [
+          {
+            "description": "Native ranking view",
+            "enum": [
+              "singles",
+              "doubles",
+              "race-singles",
+              "race-doubles"
+            ],
+            "in": "path",
+            "name": "view",
+            "required": true,
+            "type": "string",
+            "x-example": "singles"
+          },
+          {
+            "description": "WTA code from country discovery; player views only; ALL omits nationality",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "description": "Requested date YYYY-MM-DD; player views only; omission uses latest publication",
+            "in": "query",
+            "name": "at",
+            "type": "string"
+          },
+          {
+            "description": "Native sort key; supported values depend on view",
+            "enum": [
+              "rankSingles",
+              "rankDoubles",
+              "RankChampSingles",
+              "LastName",
+              "BirthDate",
+              "TournCountSingles",
+              "TournCountDoubles",
+              "TournCountChamps",
+              "PointsSingles",
+              "PointsDoubles",
+              "PointsChamps",
+              "rank",
+              "points"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction; defaults to asc for players or desc for teams",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based native page; page * page_size must stay below 5000",
+            "in": "query",
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 50,
+            "description": "API page size, 1 to 50",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.RankingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get WTA player or team rankings",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/season-stats/options": {
+      "get": {
+        "description": "Returns current native statistics years and complete supported statistic/direction choices. The statistics hub supplies its current year and canonical table link, and that table supplies the year menu and serving/returning metric choices. Years refresh automatically through a five-minute metadata cache; calendar-year availability is not substituted. Takes no query parameters.",
+        "operationId": "wta-season-stats-options",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.SeasonStatsOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover WTA season statistics options",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/season-stats/{year}/{metric}": {
+      "get": {
+        "description": "Reads the native statistics resource for one source-menu year and statistic. Preserves every published player row and statistic value, including nulls; no percentage, rank or position is computed. Use season-stats/options for the current statistics years, which differ from calendar years. page is native zero-based paging; page_size maps to native pageSize. Defaults match the native list: page 0, size 20, sort asc. No player-name, surface or tournament filter is offered by this resource.",
+        "operationId": "wta-season-stats",
+        "parameters": [
+          {
+            "description": "Native statistics year from season-stats/options",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native statistic used to order the full table",
+            "enum": [
+              "Current_Rank",
+              "MatchCount",
+              "Aces",
+              "Double_Faults",
+              "first_serve_percent",
+              "first_serve_won_percent",
+              "second_serve_won_percent",
+              "service_points_won_percent",
+              "breakpoint_saved_percent",
+              "service_games_won_percent",
+              "first_return_percent",
+              "second_return_percent",
+              "return_games_won_percent",
+              "breakpoint_converted_percent",
+              "return_points_won_percent"
+            ],
+            "in": "path",
+            "name": "metric",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Native zero-based page",
+            "in": "query",
+            "minimum": 0,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 20,
+            "description": "Native pageSize; bounded to 1..100",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "default": "asc",
+            "description": "Native direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.SeasonStatsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a WTA season statistics table",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournament-seasons": {
+      "get": {
+        "description": "Returns every season currently offered by the tournament calendar, preserving source order. Historical calendar availability does not imply ranking-date availability.",
+        "operationId": "wta-tournament-seasons",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentSeasonsResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover WTA tournament calendar seasons",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments": {
+      "get": {
+        "description": "Returns one native page of up to100 events for a discovered calendar season, including lower tiers when no level is supplied. Level and surface filter the upstream resource. Event levels can differ from tournament-group defaults. Raw pageInfo is preserved even when numPages is zero with additional entries. Every other field the source publishes on an event (liveScoringId, announcements, group metadata, winners with each player's dateOfBirth and metadata) is returned unchanged next to the typed fields.",
+        "operationId": "wta-tournaments",
+        "parameters": [
+          {
+            "description": "Season from discovery; mutually exclusive with from/to",
+            "in": "query",
+            "name": "season",
+            "type": "integer"
+          },
+          {
+            "description": "Inclusive YYYY-MM-DD start, required with to when season omitted",
+            "in": "query",
+            "name": "from",
+            "type": "string"
+          },
+          {
+            "description": "Inclusive YYYY-MM-DD end, required with from when season omitted",
+            "in": "query",
+            "name": "to",
+            "type": "string"
+          },
+          {
+            "default": 100,
+            "description": "Positive native page size, default100; source caps at100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Native season-specific levels, comma-separated OR",
+            "in": "query",
+            "items": {
+              "enum": [
+                "WTA 500",
+                "WTA 250",
+                "Grand Slam",
+                "WTA 1000",
+                "Finals",
+                "International",
+                "Premier",
+                "Premier 5",
+                "Premier Mandatory",
+                "ITF",
+                "WTA 125"
+              ],
+              "type": "string"
+            },
+            "name": "level",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Native court surfaces, comma-separated OR",
+            "in": "query",
+            "items": {
+              "enum": [
+                "Hard",
+                "Clay",
+                "Grass",
+                "Carpet"
+              ],
+              "type": "string"
+            },
+            "name": "surface",
+            "type": "array"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based native page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get WTA tournament calendar events",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/winners": {
+      "get": {
+        "description": "Returns the native champions list of one tournament group, newest season first: each season's tournament metadata with the singles champion and doubles team (player records and seeds). year narrows it to one season; a season without champions returns 404.",
+        "operationId": "wta-tournament-winners",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 808
+          },
+          {
+            "description": "Four-digit season filter",
+            "in": "query",
+            "name": "year",
+            "type": "integer",
+            "x-example": 2025
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a WTA tournament's champions by season",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/{year}": {
+      "get": {
+        "description": "Returns the tournament's native season metadata, live scoring identifier, announcements, group metadata and published singles/doubles champions with every published player field (dateOfBirth, metadata). Group and season-specific levels remain separate. Use the tournament calendar and season discovery for IDs and years.",
+        "operationId": "wta-tournament",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a WTA tournament season",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/{year}/draws": {
+      "get": {
+        "description": "Returns all event draws published in the native tournament resource, including available singles, doubles and qualifying draws. Decodes the native nested JSON into objects while preserving field case, cardinality, scores, seeds, byes, groups and source round data. Native null draw data remains null. Every published field is returned, including each event's supervisor details and the tournament announcements; the payload can be several hundred KB. UI tab/round choices do not add server filters or computed bracket advancement.",
+        "operationId": "wta-tournament-draws",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a WTA tournament draw resource",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/{year}/matches": {
+      "get": {
+        "description": "Returns all rows in the published native response with professional match, score, timing and participant fields. Optional states is a unique CSV of U,L,C from match-state discovery. No local date/type filtering, sorting, bracket updates or incremental cursor is added. Raw MatchState codes and padded EventID/MatchID strings are preserved, and every published field is returned, including BinPacketBase64 (null for a finished match, a base64 packet for a live one) and the tournament announcements and group metadata.",
+        "operationId": "wta-tournament-matches",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Unique comma-separated native query states U,L,C; omit for the source default",
+            "in": "query",
+            "name": "states",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a WTA tournament match-feed snapshot",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/{year}/matches/{match_id}/point-by-point": {
+      "get": {
+        "description": "Returns the native point-by-point record of one match as published: match status, contestants and every point with its number, set and game, server, winner, timestamp and the score after the point, including tie-break scores. A match without a record is a 404. The match ID comes from the MatchID field of the tournament matches feed and is matched case-insensitively.",
+        "operationId": "wta-match-point-by-point",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native match ID such as LS010 from the tournament matches feed MatchID field",
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the point-by-point record of one WTA match",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/{year}/matches/{match_id}/stats": {
+      "get": {
+        "description": "Returns the native statistics rows of one match as published: one row for the whole match (setnum 0) and one per set, with aces, double faults, points played and won on the first serve, points won on serve, break points played and converted, service games played and total points won for each side (suffix a and b), plus the event and match identity. A match the source holds no statistics for (unknown, not yet played or not tracked) is a 404. The match ID comes from the MatchID field of the tournament matches feed and is matched case-insensitively.",
+        "operationId": "wta-match-stats",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native match ID such as LS010 from the tournament matches feed MatchID field",
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the per-set statistics of one WTA match",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/{year}/order-of-play": {
+      "get": {
+        "description": "Decodes the whole native order-of-play resource into structured objects, preserving source days, courts, match order, participant structures, display/ISO dates and court UTC offsets. Native null schedules remain null. Every published field is returned, including the tournament officials, referees, supervisors and per-match official IDs. No generated calendar, latest-day calculation or timezone conversion is performed.",
+        "operationId": "wta-tournament-order-of-play",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a WTA tournament order of play",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/{year}/players": {
+      "get": {
+        "description": "Returns every published event and entry in source order, preserving singles, doubles teams, qualifying entries, string seeds and native status flags. Every published participant field (ID, names, country code, dateOfBirth, metadata) is returned. The native tournament context is validated before accepting this context-less roster resource. No draw reconciliation, active-player filtering or inferred winner status is added.",
+        "operationId": "wta-tournament-players",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/wta.TournamentResourceResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a WTA tournament's published entry list",
+        "tags": [
+          "wta"
+        ]
+      }
+    },
+    "/wta/tournaments/{group_id}/{year}/standings": {
+      "get": {
+        "description": "Returns the native standings resource: the tournament season context and standingInfo. Every season sampled on 2026-11-28 (WTA Finals 2019-2026, BJK Cup 2019) published standingInfo null; a non-null value is passed through unchanged. Use the tournament calendar and season discovery for IDs and years.",
+        "operationId": "wta-tournament-standings",
+        "parameters": [
+          {
+            "description": "Native tournament group ID from the calendar",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 808
+          },
+          {
+            "description": "Native season from tournament season discovery",
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/wta.PlayerObjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a WTA tournament's group-stage standings resource",
+        "tags": [
+          "wta"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "wta"
+    }
+  ]
+}

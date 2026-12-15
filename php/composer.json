@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/wta",
+  "description": "PHP client for Crawlora's hosted WTA API. Access tennis rankings, tournament schedules and draws, match statistics, and player records.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "wta",
+    "wta-api",
+    "wta-scraper",
+    "wta-data",
+    "wta-tennis-rankings",
+    "wta-tournament-schedules-draws",
+    "wta-match-statistics",
+    "wta-player-records"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Wta\\": "src/Crawlora/Wta/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Wta\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=wta-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-wta",
+    "docs": "https://github.com/Crawlora-org/crawlora-wta/blob/main/php/README.md"
+  }
+}
