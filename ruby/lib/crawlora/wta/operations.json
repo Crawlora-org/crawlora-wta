@@ -1,0 +1,1648 @@
+{
+  "platform": "wta",
+  "operationCount": 28,
+  "operationIds": [
+    "wta-coach",
+    "wta-coaches",
+    "wta-countries",
+    "wta-match-point-by-point",
+    "wta-match-states",
+    "wta-match-stats",
+    "wta-player",
+    "wta-player-detailed",
+    "wta-player-head-to-head",
+    "wta-player-matches",
+    "wta-player-performance",
+    "wta-player-ranking-history",
+    "wta-player-records",
+    "wta-player-search",
+    "wta-player-tournament-groups",
+    "wta-player-year",
+    "wta-rankings",
+    "wta-season-stats",
+    "wta-season-stats-options",
+    "wta-tournament",
+    "wta-tournament-draws",
+    "wta-tournament-matches",
+    "wta-tournament-order-of-play",
+    "wta-tournament-players",
+    "wta-tournament-seasons",
+    "wta-tournament-standings",
+    "wta-tournament-winners",
+    "wta-tournaments"
+  ],
+  "methods": {
+    "coaches": "wta-coaches",
+    "coach": "wta-coach",
+    "countries": "wta-countries",
+    "match_states": "wta-match-states",
+    "player_search": "wta-player-search",
+    "player": "wta-player",
+    "player_detailed": "wta-player-detailed",
+    "player_head_to_head": "wta-player-head-to-head",
+    "player_matches": "wta-player-matches",
+    "player_performance": "wta-player-performance",
+    "player_ranking_history": "wta-player-ranking-history",
+    "player_records": "wta-player-records",
+    "player_tournament_groups": "wta-player-tournament-groups",
+    "player_year": "wta-player-year",
+    "rankings": "wta-rankings",
+    "season_stats_options": "wta-season-stats-options",
+    "season_stats": "wta-season-stats",
+    "tournament_seasons": "wta-tournament-seasons",
+    "tournaments": "wta-tournaments",
+    "tournament_winners": "wta-tournament-winners",
+    "tournament": "wta-tournament",
+    "tournament_draws": "wta-tournament-draws",
+    "tournament_matches": "wta-tournament-matches",
+    "match_point_by_point": "wta-match-point-by-point",
+    "match_stats": "wta-match-stats",
+    "tournament_order_of_play": "wta-tournament-order-of-play",
+    "tournament_players": "wta-tournament-players",
+    "tournament_standings": "wta-tournament-standings"
+  },
+  "operations": {
+    "wta-coaches": {
+      "id": "wta-coaches",
+      "method": "GET",
+      "path": "/wta/coaches",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 0,
+          "description": "Zero-based native page",
+          "in": "query",
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 10,
+          "description": "Native page size",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "default": "asc",
+          "description": "Last-name order",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-coach": {
+      "id": "wta-coach",
+      "method": "GET",
+      "path": "/wta/coaches/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native coach ID from the coach directory",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 4199079
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-countries": {
+      "id": "wta-countries",
+      "method": "GET",
+      "path": "/wta/countries",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-match-states": {
+      "id": "wta-match-states",
+      "method": "GET",
+      "path": "/wta/match-states",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player-search": {
+      "id": "wta-player-search",
+      "method": "GET",
+      "path": "/wta/players/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "nationality",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Player name text, e.g. Sabalenka; sent to the source as name",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "Sabalenka"
+        },
+        {
+          "description": "WTA country code from /wta/countries; ALL omits the filter",
+          "in": "query",
+          "name": "nationality",
+          "type": "string",
+          "x-example": "BLR"
+        },
+        {
+          "default": "asc",
+          "description": "Last-name order",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based native page",
+          "in": "query",
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 10,
+          "description": "Native page size",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player": {
+      "id": "wta-player",
+      "method": "GET",
+      "path": "/wta/players/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native WTA player ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 320760
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player-detailed": {
+      "id": "wta-player-detailed",
+      "method": "GET",
+      "path": "/wta/players/{id}/detailed",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native WTA player ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 320760
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player-head-to-head": {
+      "id": "wta-player-head-to-head",
+      "method": "GET",
+      "path": "/wta/players/{id}/head-to-head/{opponent_id}",
+      "pathParams": [
+        "id",
+        "opponent_id"
+      ],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "surface",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "hard",
+            "clay",
+            "grass",
+            "carpet"
+          ]
+        },
+        {
+          "name": "finals_only",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native WTA player ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 320760
+        },
+        {
+          "description": "Native WTA player ID of the opponent",
+          "in": "path",
+          "name": "opponent_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 326408
+        },
+        {
+          "default": "asc",
+          "description": "Meeting order",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Surface filter",
+          "enum": [
+            "hard",
+            "clay",
+            "grass",
+            "carpet"
+          ],
+          "in": "query",
+          "name": "surface",
+          "type": "string"
+        },
+        {
+          "description": "true counts only meetings in finals",
+          "in": "query",
+          "name": "finals_only",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player-matches": {
+      "id": "wta-player-matches",
+      "method": "GET",
+      "path": "/wta/players/{id}/matches",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "S",
+            "D"
+          ]
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "tournament_group_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "surface",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "hard",
+            "clay",
+            "grass",
+            "carpet"
+          ]
+        },
+        {
+          "name": "finals_only",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native WTA player ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 320760
+        },
+        {
+          "default": 0,
+          "description": "Zero-based native page",
+          "in": "query",
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 10,
+          "description": "Native page size",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "default": "asc",
+          "description": "Date order",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Singles or doubles",
+          "enum": [
+            "S",
+            "D"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Four-digit season filter",
+          "in": "query",
+          "name": "year",
+          "type": "integer",
+          "x-example": 2025
+        },
+        {
+          "description": "Tournament group ID from tournament-groups or the calendar",
+          "in": "query",
+          "name": "tournament_group_id",
+          "type": "integer",
+          "x-example": 808
+        },
+        {
+          "description": "Surface filter",
+          "enum": [
+            "hard",
+            "clay",
+            "grass",
+            "carpet"
+          ],
+          "in": "query",
+          "name": "surface",
+          "type": "string"
+        },
+        {
+          "description": "true returns finals only",
+          "in": "query",
+          "name": "finals_only",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player-performance": {
+      "id": "wta-player-performance",
+      "method": "GET",
+      "path": "/wta/players/{id}/performance",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native WTA player ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 320760
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player-ranking-history": {
+      "id": "wta-player-ranking-history",
+      "method": "GET",
+      "path": "/wta/players/{id}/ranking-history",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "aggregation",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "weekly",
+            "yearly",
+            "yearlyTopRank"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native WTA player ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 320760
+        },
+        {
+          "description": "Inclusive YYYY-MM-DD start",
+          "in": "query",
+          "name": "from",
+          "type": "string",
+          "x-example": "2025-01-01"
+        },
+        {
+          "description": "Inclusive YYYY-MM-DD end",
+          "in": "query",
+          "name": "to",
+          "type": "string",
+          "x-example": "2025-12-31"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Unique comma-separated native aggregations; omitted fills all three",
+          "in": "query",
+          "items": {
+            "enum": [
+              "weekly",
+              "yearly",
+              "yearlyTopRank"
+            ],
+            "type": "string"
+          },
+          "name": "aggregation",
+          "type": "array"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player-records": {
+      "id": "wta-player-records",
+      "method": "GET",
+      "path": "/wta/players/{id}/records",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "S",
+            "D"
+          ]
+        },
+        {
+          "name": "surface",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "hard",
+            "clay",
+            "grass",
+            "carpet"
+          ]
+        },
+        {
+          "name": "level",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Grand Slam",
+            "WTA 1000",
+            "WTA 500",
+            "WTA 250",
+            "WTA 125",
+            "Finals",
+            "Other"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native WTA player ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 320760
+        },
+        {
+          "description": "Singles or doubles; omitted combines both",
+          "enum": [
+            "S",
+            "D"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Surface filter",
+          "enum": [
+            "hard",
+            "clay",
+            "grass",
+            "carpet"
+          ],
+          "in": "query",
+          "name": "surface",
+          "type": "string"
+        },
+        {
+          "description": "Native tournament level",
+          "enum": [
+            "Grand Slam",
+            "WTA 1000",
+            "WTA 500",
+            "WTA 250",
+            "WTA 125",
+            "Finals",
+            "Other"
+          ],
+          "in": "query",
+          "name": "level",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player-tournament-groups": {
+      "id": "wta-player-tournament-groups",
+      "method": "GET",
+      "path": "/wta/players/{id}/tournament-groups",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native WTA player ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 320760
+        },
+        {
+          "description": "Four-digit season filter",
+          "in": "query",
+          "name": "year",
+          "type": "integer",
+          "x-example": 2025
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-player-year": {
+      "id": "wta-player-year",
+      "method": "GET",
+      "path": "/wta/players/{id}/year/{year}",
+      "pathParams": [
+        "id",
+        "year"
+      ],
+      "queryParams": [
+        {
+          "name": "surface",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "hard",
+            "clay",
+            "grass"
+          ]
+        },
+        {
+          "name": "finals_only",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native WTA player ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 320760
+        },
+        {
+          "description": "Four-digit season",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer",
+          "x-example": 2025
+        },
+        {
+          "description": "Surface filter",
+          "enum": [
+            "hard",
+            "clay",
+            "grass"
+          ],
+          "in": "query",
+          "name": "surface",
+          "type": "string"
+        },
+        {
+          "description": "true restricts the statistics to finals",
+          "in": "query",
+          "name": "finals_only",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-rankings": {
+      "id": "wta-rankings",
+      "method": "GET",
+      "path": "/wta/rankings/{view}",
+      "pathParams": [
+        "view"
+      ],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "at",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "rankSingles",
+            "rankDoubles",
+            "RankChampSingles",
+            "LastName",
+            "BirthDate",
+            "TournCountSingles",
+            "TournCountDoubles",
+            "TournCountChamps",
+            "PointsSingles",
+            "PointsDoubles",
+            "PointsChamps",
+            "rank",
+            "points"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native ranking view",
+          "enum": [
+            "singles",
+            "doubles",
+            "race-singles",
+            "race-doubles"
+          ],
+          "in": "path",
+          "name": "view",
+          "required": true,
+          "type": "string",
+          "x-example": "singles"
+        },
+        {
+          "description": "WTA code from country discovery; player views only; ALL omits nationality",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "description": "Requested date YYYY-MM-DD; player views only; omission uses latest publication",
+          "in": "query",
+          "name": "at",
+          "type": "string"
+        },
+        {
+          "description": "Native sort key; supported values depend on view",
+          "enum": [
+            "rankSingles",
+            "rankDoubles",
+            "RankChampSingles",
+            "LastName",
+            "BirthDate",
+            "TournCountSingles",
+            "TournCountDoubles",
+            "TournCountChamps",
+            "PointsSingles",
+            "PointsDoubles",
+            "PointsChamps",
+            "rank",
+            "points"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Sort direction; defaults to asc for players or desc for teams",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based native page; page * page_size must stay below 5000",
+          "in": "query",
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 50,
+          "description": "API page size, 1 to 50",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-season-stats-options": {
+      "id": "wta-season-stats-options",
+      "method": "GET",
+      "path": "/wta/season-stats/options",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-season-stats": {
+      "id": "wta-season-stats",
+      "method": "GET",
+      "path": "/wta/season-stats/{year}/{metric}",
+      "pathParams": [
+        "year",
+        "metric"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native statistics year from season-stats/options",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native statistic used to order the full table",
+          "enum": [
+            "Current_Rank",
+            "MatchCount",
+            "Aces",
+            "Double_Faults",
+            "first_serve_percent",
+            "first_serve_won_percent",
+            "second_serve_won_percent",
+            "service_points_won_percent",
+            "breakpoint_saved_percent",
+            "service_games_won_percent",
+            "first_return_percent",
+            "second_return_percent",
+            "return_games_won_percent",
+            "breakpoint_converted_percent",
+            "return_points_won_percent"
+          ],
+          "in": "path",
+          "name": "metric",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Native zero-based page",
+          "in": "query",
+          "minimum": 0,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 20,
+          "description": "Native pageSize; bounded to 1..100",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "default": "asc",
+          "description": "Native direction",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-tournament-seasons": {
+      "id": "wta-tournament-seasons",
+      "method": "GET",
+      "path": "/wta/tournament-seasons",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-tournaments": {
+      "id": "wta-tournaments",
+      "method": "GET",
+      "path": "/wta/tournaments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "level",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "WTA 500",
+            "WTA 250",
+            "Grand Slam",
+            "WTA 1000",
+            "Finals",
+            "International",
+            "Premier",
+            "Premier 5",
+            "Premier Mandatory",
+            "ITF",
+            "WTA 125"
+          ]
+        },
+        {
+          "name": "surface",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "Hard",
+            "Clay",
+            "Grass",
+            "Carpet"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Season from discovery; mutually exclusive with from/to",
+          "in": "query",
+          "name": "season",
+          "type": "integer"
+        },
+        {
+          "description": "Inclusive YYYY-MM-DD start, required with to when season omitted",
+          "in": "query",
+          "name": "from",
+          "type": "string"
+        },
+        {
+          "description": "Inclusive YYYY-MM-DD end, required with from when season omitted",
+          "in": "query",
+          "name": "to",
+          "type": "string"
+        },
+        {
+          "default": 100,
+          "description": "Positive native page size, default100; source caps at100",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Native season-specific levels, comma-separated OR",
+          "in": "query",
+          "items": {
+            "enum": [
+              "WTA 500",
+              "WTA 250",
+              "Grand Slam",
+              "WTA 1000",
+              "Finals",
+              "International",
+              "Premier",
+              "Premier 5",
+              "Premier Mandatory",
+              "ITF",
+              "WTA 125"
+            ],
+            "type": "string"
+          },
+          "name": "level",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Native court surfaces, comma-separated OR",
+          "in": "query",
+          "items": {
+            "enum": [
+              "Hard",
+              "Clay",
+              "Grass",
+              "Carpet"
+            ],
+            "type": "string"
+          },
+          "name": "surface",
+          "type": "array"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based native page",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-tournament-winners": {
+      "id": "wta-tournament-winners",
+      "method": "GET",
+      "path": "/wta/tournaments/{group_id}/winners",
+      "pathParams": [
+        "group_id"
+      ],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tournament group ID from the calendar",
+          "in": "path",
+          "name": "group_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 808
+        },
+        {
+          "description": "Four-digit season filter",
+          "in": "query",
+          "name": "year",
+          "type": "integer",
+          "x-example": 2025
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-tournament": {
+      "id": "wta-tournament",
+      "method": "GET",
+      "path": "/wta/tournaments/{group_id}/{year}",
+      "pathParams": [
+        "group_id",
+        "year"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tournament group ID from the calendar",
+          "in": "path",
+          "name": "group_id",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native season from tournament season discovery",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-tournament-draws": {
+      "id": "wta-tournament-draws",
+      "method": "GET",
+      "path": "/wta/tournaments/{group_id}/{year}/draws",
+      "pathParams": [
+        "group_id",
+        "year"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tournament group ID from the calendar",
+          "in": "path",
+          "name": "group_id",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native season from tournament season discovery",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-tournament-matches": {
+      "id": "wta-tournament-matches",
+      "method": "GET",
+      "path": "/wta/tournaments/{group_id}/{year}/matches",
+      "pathParams": [
+        "group_id",
+        "year"
+      ],
+      "queryParams": [
+        {
+          "name": "states",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tournament group ID from the calendar",
+          "in": "path",
+          "name": "group_id",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native season from tournament season discovery",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Unique comma-separated native query states U,L,C; omit for the source default",
+          "in": "query",
+          "name": "states",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-match-point-by-point": {
+      "id": "wta-match-point-by-point",
+      "method": "GET",
+      "path": "/wta/tournaments/{group_id}/{year}/matches/{match_id}/point-by-point",
+      "pathParams": [
+        "group_id",
+        "year",
+        "match_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tournament group ID from the calendar",
+          "in": "path",
+          "name": "group_id",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native season from tournament season discovery",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native match ID such as LS010 from the tournament matches feed MatchID field",
+          "in": "path",
+          "name": "match_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-match-stats": {
+      "id": "wta-match-stats",
+      "method": "GET",
+      "path": "/wta/tournaments/{group_id}/{year}/matches/{match_id}/stats",
+      "pathParams": [
+        "group_id",
+        "year",
+        "match_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tournament group ID from the calendar",
+          "in": "path",
+          "name": "group_id",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native season from tournament season discovery",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native match ID such as LS010 from the tournament matches feed MatchID field",
+          "in": "path",
+          "name": "match_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-tournament-order-of-play": {
+      "id": "wta-tournament-order-of-play",
+      "method": "GET",
+      "path": "/wta/tournaments/{group_id}/{year}/order-of-play",
+      "pathParams": [
+        "group_id",
+        "year"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tournament group ID from the calendar",
+          "in": "path",
+          "name": "group_id",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native season from tournament season discovery",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-tournament-players": {
+      "id": "wta-tournament-players",
+      "method": "GET",
+      "path": "/wta/tournaments/{group_id}/{year}/players",
+      "pathParams": [
+        "group_id",
+        "year"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tournament group ID from the calendar",
+          "in": "path",
+          "name": "group_id",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Native season from tournament season discovery",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "wta-tournament-standings": {
+      "id": "wta-tournament-standings",
+      "method": "GET",
+      "path": "/wta/tournaments/{group_id}/{year}/standings",
+      "pathParams": [
+        "group_id",
+        "year"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native tournament group ID from the calendar",
+          "in": "path",
+          "name": "group_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 808
+        },
+        {
+          "description": "Native season from tournament season discovery",
+          "in": "path",
+          "name": "year",
+          "required": true,
+          "type": "integer",
+          "x-example": 2026
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
